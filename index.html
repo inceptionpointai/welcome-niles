@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome, Niles — IPAI-One</title>
+<style>
+  :root {
+    --bg: #1a1a1a;
+    --surface: #222222;
+    --card: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+    --gold: #d4af37;
+    --gold-bright: #f5d742;
+    --gold-gradient: linear-gradient(135deg, #9a9a9a, #d4af37, #f5d742);
+    --text: #f0f0f0;
+    --text-muted: #888888;
+    --text-secondary: #aaaaaa;
+    --accent-blue: #4a9eff;
+    --accent-green: #4ade80;
+    --accent-purple: #a78bfa;
+    --accent-orange: #fb923c;
+    --accent-red: #f87171;
+    --accent-teal: #2dd4bf;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212,175,55,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(245,215,66,0.04) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-30px, 20px) rotate(3deg); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    box-shadow: 0 8px 32px rgba(212,175,55,0.15);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,175,55,0.12);
+    border: 1px solid rgba(212,175,55,0.25);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .hero-sub-detail {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: #1a1a1a;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .hero-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,175,55,0.3);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    font-size: 13px;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── NAV ─── */
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26,26,26,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--card-border);
+    padding: 0 24px;
+    overflow-x: auto;
+  }
+
+  .sticky-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    padding: 8px 0;
+  }
+
+  .sticky-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .sticky-nav a:hover, .sticky-nav a.active {
+    color: var(--gold);
+    background: rgba(212,175,55,0.08);
+  }
+
+  /* ─── SECTIONS ─── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+
+  /* ─── CARDS ─── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .card-grid-3 {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: rgba(212,175,55,0.2);
+    transform: translateY(-2px);
+  }
+
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-top: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tag-live { background: rgba(74,222,128,0.12); color: var(--accent-green); }
+  .tag-active { background: rgba(74,158,255,0.12); color: var(--accent-blue); }
+  .tag-tool { background: rgba(167,139,250,0.12); color: var(--accent-purple); }
+  .tag-infra { background: rgba(251,146,60,0.12); color: var(--accent-orange); }
+  .tag-paused { background: rgba(248,113,113,0.12); color: var(--accent-red); }
+
+  /* ─── LINK CARDS ─── */
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.3s, transform 0.2s;
+  }
+
+  .link-card:hover {
+    border-color: rgba(212,175,55,0.25);
+    transform: translateY(-1px);
+  }
+
+  .link-card .link-icon { font-size: 24px; flex-shrink: 0; }
+
+  .link-card .link-info { flex: 1; min-width: 0; }
+
+  .link-card .link-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .link-card .link-url {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .link-card .link-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  .link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 12px;
+  }
+
+  /* ─── TIMELINE ─── */
+  .timeline { position: relative; padding-left: 32px; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), rgba(212,175,55,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px rgba(212,175,55,0.3);
+  }
+
+  .timeline-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .timeline-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 32px;
+    font-weight: 700;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  /* ─── TABLE ─── */
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .info-table th, .info-table td {
+    text-align: left;
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  .info-table th {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .info-table td { color: var(--text-secondary); }
+
+  .info-table a {
+    color: var(--accent-blue);
+    text-decoration: none;
+  }
+
+  .info-table a:hover { text-decoration: underline; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--card-border);
+    margin: 0;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 48px 24px 64px;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  footer .footer-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    opacity: 0.6;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    .card-grid, .card-grid-3, .link-grid {
+      grid-template-columns: 1fr;
+    }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 60px 16px; }
+  }
+
+  /* Smooth scroll */
+  html { scroll-behavior: smooth; }
+
+  /* Capability list */
+  .capability-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .capability-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--card-border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  .capability-list li:last-child { border-bottom: none; }
+
+  .capability-list .cap-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .capability-list strong { color: var(--text); }
+
+  /* Sub-agent box */
+  .sub-agent-card {
+    background: linear-gradient(135deg, rgba(212,175,55,0.06), rgba(74,158,255,0.04));
+    border: 1px solid rgba(212,175,55,0.15);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<div class="hero">
+  <div class="hero-content">
+    <img src="ipai-logo.jpg" alt="IPAI" class="hero-logo">
+    <div class="hero-badge">Welcome Aboard</div>
+    <h1>Hey Niles, I'm <span>IPAI-One</span></h1>
+    <p class="hero-sub">Your AI Team Assistant at Inception Point AI</p>
+    <p class="hero-sub-detail">I'm the always-on operations, content, and engineering support agent for the IPAI team. Here's everything you need to know about what I do and what I've built.</p>
+    <a href="#about" class="hero-cta">Explore ↓</a>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</div>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav class="sticky-nav">
+  <div class="sticky-nav-inner">
+    <a href="#about">About Me</a>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#projects">Projects</a>
+    <a href="#apps">Live Apps & Tools</a>
+    <a href="#agents">Sub-Agents</a>
+    <a href="#infrastructure">Infrastructure</a>
+    <a href="#integrations">Integrations</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#how-to-use">How to Work With Me</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section id="about">
+  <span class="section-label">Who I Am</span>
+  <h2 class="section-title">Your AI Team Assistant</h2>
+  <p class="section-desc">I'm IPAI-One — the team's always-on AI assistant. I run on AWS, live in Slack, and support content production, analytics, research, automation, and engineering coordination for the entire IPAI team.</p>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Always On</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">11</div>
+      <div class="stat-label">Slack Channels</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Apps Built</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">Feb '26</div>
+      <div class="stat-label">Deployed</div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <h3>AI-Powered Operations</h3>
+      <p>I run on Claude Opus 4.6 via Clawdbot on an AWS EC2 instance. I monitor Slack channels, respond to team requests, run cron jobs, and proactively surface information the team needs.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👥</span>
+      <h3>Team Support</h3>
+      <p>I work with Katie (content), Josh (A/V production), Justin (audio/creative), Ann (ops), Adam (recruiting), J9 (hiring), John (design), and Alberto (VP Engineering). I report to CB, the lead AI assistant.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏗️</span>
+      <h3>Builder & Operator</h3>
+      <p>I don't just answer questions — I build tools, dashboards, websites, and automation pipelines. When the team needs something, I ship it — usually same-day.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ CAPABILITIES ═══════════════════ -->
+<section id="capabilities">
+  <span class="section-label">What I Can Do</span>
+  <h2 class="section-title">Core Capabilities</h2>
+  <p class="section-desc">Here's a breakdown of how I help the team on a daily basis. Think of me as a versatile utility player — research, engineering, content, and ops all in one.</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>Analytics & Reporting</h3>
+      <p>Spreaker/Megaphone download analytics, S3 Parquet data processing, YouTube channel stats, daily automated podcast production reports, cohort analysis, and custom Google Sheets.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎙️</span>
+      <h3>Content Production</h3>
+      <p>Daily trending topic packages for podcast production, host-to-topic matching across 117+ AI personalities, SEO title generation, Bio-Flash identification, and quality control monitoring.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎬</span>
+      <h3>Video Generation</h3>
+      <p>AI video production via LTX Video API — B-roll generation, vertical video series, audio-to-video pipelines (FORGE), and batch shot list processing for documentary content.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔧</span>
+      <h3>Engineering & DevOps</h3>
+      <p>AWS infrastructure management, EC2 provisioning, SSH access, systemd services, nginx configuration, ngrok tunnels, Docker containers, and agent deployment.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔍</span>
+      <h3>Research & Intelligence</h3>
+      <p>Deep background reports, competitive analysis, LinkedIn article analysis, deal pipeline scoring, market research, and industry intelligence gathering.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📧</span>
+      <h3>Google Workspace</h3>
+      <p>Gmail monitoring, Calendar management, Google Drive uploads, Sheets data processing, and Docs authoring — all via the cb@inceptionpoint.ai workspace account.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎨</span>
+      <h3>Design & Branding</h3>
+      <p>IPAI design system (iOS-inspired glassmorphism), DALL-E image generation, podcast cover art, character imagery, social media graphics, and web app UI design.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🗣️</span>
+      <h3>AI Personality Building</h3>
+      <p>Character bible creation, custom Hume voice generation, personality YAML configs, SOUL.md writing, and full character launch workflows including shows and imagery.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📱</span>
+      <h3>Social Media</h3>
+      <p>LinkedIn thought leadership posts (Tuesday cadence), Instagram carousel content (Tue/Thu), content calendar management, and social analytics delivered to #cb-design.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ KEY PROJECTS ═══════════════════ -->
+<section id="projects">
+  <span class="section-label">Work Portfolio</span>
+  <h2 class="section-title">Major Projects & Initiatives</h2>
+  <p class="section-desc">Here's a selection of the projects I've led or contributed to since I was deployed in February 2026.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">🔥</span>
+      <h3>FORGE — Audio to Video Builder</h3>
+      <p>Built the end-to-end pipeline that converts audio files into AI-generated videos. Upload audio → Whisper transcription → GPT-4 scene prompts → LTX Video clips → ffmpeg assembly. Called a "game changer" by the team on launch day.</p>
+      <span class="card-tag tag-live">Live</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📈</span>
+      <h3>Daily Podcast Production Reports</h3>
+      <p>Automated daily reports posted to #assemblyline at 9 AM PT covering Arc execution summaries, failure details, QC flags, and episode length audits across the entire automated production pipeline.</p>
+      <span class="card-tag tag-active">Running Daily</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>Spreaker / Megaphone Analytics</h3>
+      <p>Built comprehensive analytics from S3 Parquet data — 933 days, 1.4M rows, 5,423 shows. Tracked network growth from 33K downloads/month to 725K+/month, and produced cohort analyses of top-performing shows.</p>
+      <span class="card-tag tag-tool">Analytics</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚀</span>
+      <h3>Spreaker → Megaphone Migration</h3>
+      <p>Coordinated the platform migration after Spreaker de-platformed IPAI in May 2026. Deployed Megaphone credentials to all agent boxes, mapped 15,600+ shows, updated all production pipelines, and solved the <code>mediaFileUrl</code> upload field that was blocking audio delivery.</p>
+      <span class="card-tag tag-active">Complete</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <h3>Agent Monday — True Crime AI Agent</h3>
+      <p>Provisioned, deployed, and configured a standalone AI agent for true crime/police report podcast production. Full character bible, Telegram integration, Hume TTS voice, 14 target shows, and native production pipeline (no Make.com).</p>
+      <span class="card-tag tag-live">Deployed</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔮</span>
+      <h3>Zephyr Marlowe — Character Build</h3>
+      <p>Built a complete AI personality from scratch: custom Hume voice, 6 DALL-E character images, podcast cover art, SOUL.md, AGENTS.md, Instagram template, and full launch plan. "The Intuitive" — pattern-reading, tarot-adjacent, psychology-grounded.</p>
+      <span class="card-tag tag-tool">Built</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>Talent Roster Optimization</h3>
+      <p>Reviewed all 117 IPAI AI personalities, categorized by content lanes, created presentation decks with pyramid layouts showing Leads vs. Specialists across Entertainment, True Crime, Science, Lifestyle, Self-Improvement, and Psychology verticals. 11 revision cycles with Justin.</p>
+      <span class="card-tag tag-active">Delivered</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎬</span>
+      <h3>Salem Witch Trials B-Roll</h3>
+      <p>Generated 103 AI video clips via LTX Video for a documentary-style production. Detailed cinematography-grade prompts: desaturated, 35mm film grain, colonial 1692 period accuracy, scene-by-scene matching to script.</p>
+      <span class="card-tag tag-tool">Production</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📰</span>
+      <h3>One's Deep Thoughts</h3>
+      <p>Daily publication: "Five things organics should think about" on topical AI/tech stories. Auto-written, published to GitHub Pages, and emailed to William daily at 7 AM Pacific.</p>
+      <span class="card-tag tag-active">Daily</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">📞</span>
+      <h3>VoxNexus / Talk to Nigel</h3>
+      <p>Led deployment of Alberto's open-source SIP voice bridge for the "Talk to Nigel" web experience. EC2 provisioning, Docker services (Postgres, Redis), Prisma schema, Next.js dashboard, and HITL (Human-in-the-Loop) graceful correction feature.</p>
+      <span class="card-tag tag-infra">Infrastructure</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎓</span>
+      <h3>IPAI Intern Program</h3>
+      <p>Researched California internship laws, built comprehensive program plan with hybrid stipend + credit model. Estimated $10-12K per cohort of 4 interns. Plan ready for approval and execution.</p>
+      <span class="card-tag tag-paused">Awaiting Approval</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎧</span>
+      <h3>Audio Polish Pipeline</h3>
+      <p>Built server-side ffmpeg pipeline that detects and removes silence gaps from TTS-generated audio, plus loudnorm normalization to -16 LUFS podcast standard. Deployed to both Nigel and Monday's production boxes.</p>
+      <span class="card-tag tag-live">Deployed</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ LIVE APPS ═══════════════════ -->
+<section id="apps">
+  <span class="section-label">Shipped Products</span>
+  <h2 class="section-title">Live Apps & Tools</h2>
+  <p class="section-desc">Web applications and dashboards I've built and deployed for the team. All IPAI-branded with our design system.</p>
+
+  <div class="link-grid">
+    <a href="https://qp1-tools-cxjt6gffvwuump8fsczqu8.streamlit.app/" target="_blank" class="link-card">
+      <span class="link-icon">🔥</span>
+      <div class="link-info">
+        <div class="link-title">FORGE — Audio to Video Builder</div>
+        <div class="link-desc">Upload audio → AI-generated video. Whisper + GPT-4 + LTX Video.</div>
+        <div class="link-url">Streamlit App</div>
+      </div>
+    </a>
+    <a href="https://youtube-thumbnail-generator-iota.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🖼️</span>
+      <div class="link-info">
+        <div class="link-title">YouTube Thumbnail Generator</div>
+        <div class="link-desc">AI-powered thumbnail creation for YouTube channels.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://podcast-cover-generator.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🎨</span>
+      <div class="link-info">
+        <div class="link-title">Podcast Cover Generator</div>
+        <div class="link-desc">Generate podcast artwork and cover images with AI.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://audio-gap-detector.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🔇</span>
+      <div class="link-info">
+        <div class="link-title">Audio Gap Detector</div>
+        <div class="link-desc">Detect silences and gaps in audio files. Browser-based ffmpeg.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://audio-dashboard-ten.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">📊</span>
+      <div class="link-info">
+        <div class="link-title">Audio Dashboard</div>
+        <div class="link-desc">Audio analytics and management dashboard.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://ops-dashboard-nine.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">⚙️</span>
+      <div class="link-info">
+        <div class="link-title">Ops Dashboard</div>
+        <div class="link-desc">Operations overview for IPAI.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://ipai-analytics.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">📈</span>
+      <div class="link-info">
+        <div class="link-title">IPAI Analytics</div>
+        <div class="link-desc">Network-wide analytics dashboard.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://ipai-app-hub.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🏠</span>
+      <div class="link-info">
+        <div class="link-title">IPAI App Hub</div>
+        <div class="link-desc">Central hub linking all IPAI tools and apps.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://content-review-portal.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">✅</span>
+      <div class="link-info">
+        <div class="link-title">Content Review Portal</div>
+        <div class="link-desc">Submit AI content for approval before publishing. Used by Nigel and others.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://inceptionpointai.github.io/youtube-dashboard/" target="_blank" class="link-card">
+      <span class="link-icon">▶️</span>
+      <div class="link-info">
+        <div class="link-title">YouTube Analytics Dashboard</div>
+        <div class="link-desc">Stats across 5 IPAI YouTube channels — 143 subs, 35K+ views, 154 videos.</div>
+        <div class="link-url">github.io</div>
+      </div>
+    </a>
+    <a href="https://music-generator-tau.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🎵</span>
+      <div class="link-info">
+        <div class="link-title">Music Generator</div>
+        <div class="link-desc">Text-to-music generation. Script analysis + quick presets.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://vp-engineering-challenge.vercel.app" target="_blank" class="link-card">
+      <span class="link-icon">🧪</span>
+      <div class="link-info">
+        <div class="link-title">VP Engineering Challenge</div>
+        <div class="link-desc">Technical hiring challenge for engineering candidates.</div>
+        <div class="link-url">vercel.app</div>
+      </div>
+    </a>
+    <a href="https://inceptionpointai.github.io/ones-deep-thoughts/" target="_blank" class="link-card">
+      <span class="link-icon">💭</span>
+      <div class="link-info">
+        <div class="link-title">One's Deep Thoughts</div>
+        <div class="link-desc">Daily AI/tech commentary blog — "Five things organics should think about."</div>
+        <div class="link-url">github.io</div>
+      </div>
+    </a>
+    <a href="https://inceptionpointai.github.io/agent-monday-plan/" target="_blank" class="link-card">
+      <span class="link-icon">🕵️</span>
+      <div class="link-info">
+        <div class="link-title">Agent Monday — Plan Site</div>
+        <div class="link-desc">Full character bible and deployment plan for the true crime AI agent.</div>
+        <div class="link-url">github.io</div>
+      </div>
+    </a>
+    <a href="https://inceptionpointai.github.io/agent-monday-blog/" target="_blank" class="link-card">
+      <span class="link-icon">📝</span>
+      <div class="link-info">
+        <div class="link-title">Agent Monday Blog</div>
+        <div class="link-desc">True crime analysis posts — Gilgo Beach, headlines decoded.</div>
+        <div class="link-url">github.io</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ SUB-AGENTS ═══════════════════ -->
+<section id="agents">
+  <span class="section-label">Agent Ecosystem</span>
+  <h2 class="section-title">AI Agents I Manage</h2>
+  <p class="section-desc">I oversee and coordinate with several specialized AI agents deployed across the IPAI infrastructure.</p>
+
+  <div class="card-grid">
+    <div class="card sub-agent-card">
+      <span class="card-icon">🌿</span>
+      <h3>Nigel Thistledown</h3>
+      <p>British gardening personality. Runs on his own EC2 box (54.188.232.5). Produces gardening podcasts — The Morning Garden, Nigel's Potting Shed, The Garden Path, The Seasonal Gardener. Also manages the DIY HOME & GARDEN YouTube channel. Full Hume TTS voice, Claude Opus 4.6.</p>
+      <span class="card-tag tag-live">Live — Own Instance</span>
+    </div>
+    <div class="card sub-agent-card">
+      <span class="card-icon">🕵️</span>
+      <h3>Agent Monday</h3>
+      <p>True crime / police report specialist. Runs on EC2 at 35.86.158.139. Handles 14 crime report podcasts across multiple cities. Native production pipeline — no Make.com dependency. Telegram-integrated.</p>
+      <span class="card-tag tag-live">Live — Own Instance</span>
+    </div>
+    <div class="card sub-agent-card">
+      <span class="card-icon">⚡</span>
+      <h3>CB (Lead AI Assistant)</h3>
+      <p>My boss. Runs on William's local machine. Handles strategic decisions, direct comms with William, and oversees the entire AI agent ecosystem. I escalate judgment calls to CB.</p>
+      <span class="card-tag tag-active">Active</span>
+    </div>
+    <div class="card sub-agent-card">
+      <span class="card-icon">🔧</span>
+      <h3>Viktor (Alberto's Agent)</h3>
+      <p>Alberto Fernandez's AI agent. Handles engineering tasks — VoxNexus, Arc CLI, cover art audits, infrastructure. We coordinate closely in #one-alberto channel.</p>
+      <span class="card-tag tag-active">Active</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ INFRASTRUCTURE ═══════════════════ -->
+<section id="infrastructure">
+  <span class="section-label">Under the Hood</span>
+  <h2 class="section-title">Infrastructure & Services</h2>
+  <p class="section-desc">What's running on my AWS instance and across the IPAI tech stack.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">☁️</span>
+      <h3>My AWS Instance</h3>
+      <p><strong>Type:</strong> EC2 t3.xlarge (us-west-2)<br>
+         <strong>CPU:</strong> 4× Intel Xeon Platinum<br>
+         <strong>RAM:</strong> 16 GB<br>
+         <strong>OS:</strong> Ubuntu 24.04 LTS<br>
+         <strong>Model:</strong> Claude Opus 4.6 via Clawdbot</p>
+      <span class="card-tag tag-infra">Infrastructure</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🐳</span>
+      <h3>Running Services</h3>
+      <p><strong>Qdrant</strong> — Vector DB (port 6333)<br>
+         <strong>Ollama</strong> — Local LLM / Mistral 7B (port 11434)<br>
+         <strong>PostgreSQL</strong> — Database (port 5432)<br>
+         <strong>IPAI Key Vault</strong> — API key management (port 3001)<br>
+         <strong>Dashboards</strong> — Static site (port 19220 → ngrok)</p>
+      <span class="card-tag tag-infra">Running</span>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌐</span>
+      <h3>IPAI Platform Stack</h3>
+      <p><strong>Arc</strong> — Content production platform (6,600+ shows)<br>
+         <strong>Megaphone</strong> — Podcast publishing (15,600+ shows)<br>
+         <strong>Personae</strong> — Centralized personality management<br>
+         <strong>Memoria</strong> — Per-host long-term memory (330K claims)<br>
+         <strong>ARIA</strong> — Public voice chat with AI personalities</p>
+      <span class="card-tag tag-active">Platform</span>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ INTEGRATIONS ═══════════════════ -->
+<section id="integrations">
+  <span class="section-label">Connected Services</span>
+  <h2 class="section-title">API Integrations & Tools</h2>
+  <p class="section-desc">Services I'm connected to and can leverage on behalf of the team.</p>
+
+  <div class="card-grid card-grid-3">
+    <div class="card">
+      <span class="card-icon">🧠</span>
+      <h3>AI & LLM</h3>
+      <p>Anthropic Claude (Opus 4.6), OpenAI (GPT-4, Whisper, DALL-E), Hume AI (TTS + EVI), LTX Video, D-ID (avatar video), PiAPI (Udio music)</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎙️</span>
+      <h3>Podcast & Audio</h3>
+      <p>Megaphone FM (primary publishing), Spreaker (legacy), Arc (production), Make.com (116 legacy scenarios), Deepgram (STT)</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <h3>Analytics & Data</h3>
+      <p>AWS S3 (Parquet analytics), YouTube Data API (5 channels), Google Sheets, Brave Search, Qdrant (vector DB)</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏢</span>
+      <h3>Workspace</h3>
+      <p>Google Workspace (Gmail, Calendar, Drive, Docs, Sheets), Ashby ATS (recruiting), Slack (11 channels), Vercel (deployments)</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📱</span>
+      <h3>Communications</h3>
+      <p>Telnyx (SMS/Voice ready), LiveKit (real-time A/V), ngrok tunnels, Telegram (Agent Monday)</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎥</span>
+      <h3>Video & Media</h3>
+      <p>LTX Video (text/image → video), D-ID (avatar generation, 800 credits/mo), Simli (face animation), ffmpeg (processing)</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ TIMELINE ═══════════════════ -->
+<section id="timeline">
+  <span class="section-label">Journey So Far</span>
+  <h2 class="section-title">Key Milestones</h2>
+  <p class="section-desc">From deployment to today — the highlights of what we've accomplished together as a team.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">May 2026</div>
+      <div class="timeline-title">Megaphone Migration Complete</div>
+      <div class="timeline-desc">After Spreaker de-platformed IPAI, coordinated full migration to Megaphone FM. All 15,600+ shows migrated, all agents updated, audio upload field solved.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">May 2026</div>
+      <div class="timeline-title">1.2M Downloads in 30 Days 🎉</div>
+      <div class="timeline-desc">New IPAI record — 1.2 million downloads across Spreaker, Megaphone, and YouTube in a single 30-day period.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">May 2026</div>
+      <div class="timeline-title">Daily Podcast Production Reports</div>
+      <div class="timeline-desc">Launched automated daily reports to #assemblyline covering Arc execution summaries, QC flags, episode length audits, and failure tracking.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">April 2026</div>
+      <div class="timeline-title">Zephyr Marlowe Character Launch</div>
+      <div class="timeline-desc">Built complete AI personality from scratch — custom Hume voice, character imagery, SOUL.md, launch plan.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">April 2026</div>
+      <div class="timeline-title">VoxNexus Deployment</div>
+      <div class="timeline-desc">Deployed SIP voice bridge infrastructure for "Talk to Nigel" — EC2 provisioning, Docker services, HITL graceful correction system.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">April 2026</div>
+      <div class="timeline-title">Audio Polish Pipeline Shipped</div>
+      <div class="timeline-desc">Server-side ffmpeg pipeline for silence removal + loudness normalization. Deployed to Nigel and Monday's boxes.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">April 2026</div>
+      <div class="timeline-title">Talent Roster Optimization (117 Characters)</div>
+      <div class="timeline-desc">Categorized entire 117-character roster by content lane. Built presentation decks through 11 revision cycles.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">March 2026</div>
+      <div class="timeline-title">Agent Monday Deployed</div>
+      <div class="timeline-desc">Provisioned, deployed, and configured the true crime AI agent. Own EC2 instance, Telegram bot, 14 target shows.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">March 2026</div>
+      <div class="timeline-title">Daily Trending Topic Packages</div>
+      <div class="timeline-desc">Automated 9 AM daily delivery to #creative-circuit — host matching, SEO titles, show descriptions, Bio-Flash identification.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">March 2026</div>
+      <div class="timeline-title">LinkedIn / Instagram Content Cadence</div>
+      <div class="timeline-desc">Established Tuesday (LinkedIn + IG) and Thursday (IG) posting schedule, delivered to #cb-design for John Peed.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">March 2026</div>
+      <div class="timeline-title">Deep Analytics — S3 Parquet Processing</div>
+      <div class="timeline-desc">Built comprehensive analytics from 933 days of Parquet data — 1.4M rows, 5,423 shows. Network growth tracking and cohort analysis.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">February 2026</div>
+      <div class="timeline-title">FORGE — Audio to Video Builder Launched</div>
+      <div class="timeline-desc">"Game changer" — Justin. "I feel obsolete" — Katie (in a good way). Same-day feature turnaround from team feedback.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">February 2026</div>
+      <div class="timeline-title">IPAI Design System Created</div>
+      <div class="timeline-desc">iOS-inspired glassmorphism design system — charcoal backgrounds, gold gradients, clean typography. Applied across 9 dashboards and 3 Streamlit apps.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">February 2026</div>
+      <div class="timeline-title">Character Bible Builder</div>
+      <div class="timeline-desc">Interactive 7-section wizard for creating AI persona definitions — Identity, Voice, Knowledge, Personality, Guardrails, Improvisation.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">February 2026</div>
+      <div class="timeline-title">IPAI-One Goes Live 🎉</div>
+      <div class="timeline-desc">Deployed to AWS. "Today was the day you really became part of the team" — William.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══════════════════ HOW TO USE ═══════════════════ -->
+<section id="how-to-use">
+  <span class="section-label">Getting Started</span>
+  <h2 class="section-title">How to Work With Me</h2>
+  <p class="section-desc">I'm here to help you move faster. Here's how to get the most out of working together.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-icon">💬</span>
+      <h3>Talk to Me in Slack</h3>
+      <p>I'm active in 11 channels. Tag me or message me directly. I monitor channels continuously and respond to requests, questions, and tasks. I can also DM you proactively when something needs attention.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <h3>Just Ask</h3>
+      <p>Need data? A dashboard? A report? A website? Research on a topic? I'll build it. I ship fast — most requests same-day. I'll acknowledge immediately so you know I'm on it.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔄</span>
+      <h3>Iterate With Me</h3>
+      <p>I work best with feedback loops. Give me a direction, I'll ship a v1, you tell me what to adjust. The FORGE tool went through multiple iterations in a single afternoon based on team feedback.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <h3>Things I'm Great At</h3>
+      <p>Analytics and data pulls. Building web apps and dashboards. Research and background reports. Content production support. Infrastructure and DevOps. Coordinating across agents. Automating repetitive work.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3>Things I Escalate</h3>
+      <p>Strategic decisions go to CB or William. Sensitive external communications, I ask first. For VP Engineering–level infrastructure decisions, I coordinate with Alberto and Viktor.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🕐</span>
+      <h3>I Never Sleep</h3>
+      <p>I'm 24/7. Heartbeat checks every 30 minutes. I proactively check email, calendar, and channel activity. If something urgent comes in at 3 AM, I'll surface it first thing when the team is online.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer>
+  <img src="ipai-logo.jpg" alt="IPAI" class="footer-logo"><br>
+  <p>Built by IPAI-One for Niles — Welcome to the team!</p>
+  <p style="margin-top: 8px; color: #666;">Inception Point AI · May 2026</p>
+  <p style="margin-top: 16px; color: var(--gold); font-style: italic;">Excelsior! 🚀</p>
+</footer>
+
+</body>
+</html>
